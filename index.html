@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>はなうた採譜｜鼻歌を楽譜にする</title>
+<meta name="description" content="テンポ・拍子・調号を決めて、カウントに合わせて鼻歌を歌うと、五線譜に書き起こします。録音は端末の外に送りません。">
+<meta name="theme-color" content="#eef2f6">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=5bd1f6333b">
+</head>
+<body>
+<main>
+  <section id="setup">
+    <h1>鼻歌を、楽譜に。</h1>
+    <div id="sign" class="paper" aria-hidden="true"></div>
+    <div class="field"><h2>テンポ</h2>
+      <div class="tempo"><label><span id="mark"></span><input type="number" id="tempo" inputmode="numeric" min="30" max="220" aria-label="テンポ"></label><button type="button" id="slower" aria-label="1遅く">−</button><button type="button" id="faster" aria-label="1速く">＋</button><button type="button" id="tap" aria-label="拍に合わせてタップし、テンポを決める">タップ</button></div>
+      <input type="range" id="tempoBar" min="40" max="200" aria-label="テンポ"></div>
+    <div class="field"><h2>拍子</h2><div class="chips" id="meters"></div></div>
+    <div class="field"><h2>調号</h2>
+      <div class="key"><button type="button" id="flat" aria-label="♭を増やす・♯を減らす">♭</button><p aria-live="polite"><b id="keyName"></b><span id="keyCount"></span></p><button type="button" id="sharp" aria-label="♯を増やす・♭を減らす">♯</button></div>
+      <div class="chips" id="modes"></div></div>
+    <div class="field"><h2>いちばん細かい音符</h2><div class="chips" id="grids"></div></div>
+    <div class="field checks">
+      <label><input type="checkbox" id="tonic">カウントの前に、主音を鳴らす</label>
+      <label><input type="checkbox" id="clicks">歌っている間も、カウントを鳴らす</label>
+      <label><input type="checkbox" id="pickup">弱起(カウントの途中から歌い始める)</label></div>
+    <p class="say" id="setupSay" role="alert"></p>
+    <button type="button" class="go" id="start">スタート</button>
+    <button type="button" class="text" id="last" hidden>前回の楽譜を開く</button>
+    <p class="small">録音は、この端末の中だけで読み取ります。外には送りません。<a href="licenses.txt">使っているもの</a></p>
+  </section>
+
+  <section id="record" hidden>
+    <p class="info" id="recKey"></p>
+    <p class="big" id="big" aria-live="off"></p><p class="bigNote" id="bigNote" role="status"></p>
+    <div class="beats" id="beats" aria-hidden="true"></div>
+    <div class="meter" id="meterBar" aria-hidden="true"></div>
+    <button type="button" class="go stop" id="stop">終了</button>
+    <button type="button" class="text" id="cancel">やめて設定に戻る</button>
+  </section>
+
+  <section id="result" hidden>
+    <input type="text" id="title" placeholder="曲名を入れる" aria-label="曲名" maxlength="60">
+    <p class="info" id="info"></p>
+    <div id="score" class="paper"></div>
+    <div class="fit" id="fit" hidden><p id="fitText"></p><button type="button" id="fitGo"></button></div>
+    <div class="pair"><button type="button" class="play" id="hearScore">楽譜を聞く</button><button type="button" class="play" id="hearTake">録音を聞く</button></div>
+    <div class="field"><h2 id="toolsNote" aria-live="polite"></h2>
+      <div class="tools" id="tools"><button type="button" id="up">半音上げる</button><button type="button" id="down">半音下げる</button><button type="button" id="longer">長くする</button><button type="button" id="shorter">短くする</button><button type="button" id="parts">2つに分ける</button><button type="button" id="join">前の音とつなぐ</button><button type="button" id="erase">消す</button><button type="button" id="undo">元に戻す</button></div>
+      <div class="chips"><button type="button" class="chip" id="octUp">全体を1オクターブ上へ</button><button type="button" class="chip" id="octDown">全体を1オクターブ下へ</button></div></div>
+    <div class="field"><h2>譜表</h2><div class="chips" id="clefs"></div></div>
+    <div class="field" id="gridRow"><h2>いちばん細かい音符</h2><div class="chips" id="grids2"></div><p class="small">変えると、歌から読み取り直します。自分で直した音は消えます。</p></div>
+    <div class="field"><h2>保存</h2><div class="pair"><button type="button" id="savePng">画像</button><button type="button" id="saveXml">MusicXML</button></div><p class="small">MusicXML は、MuseScore などの楽譜ソフトで開けます。</p></div>
+    <button type="button" class="go" id="again">もう一度歌う</button>
+  </section>
+</main>
+<script type="module" src="app.js?v=30dce429f2"></script>
+</body>
+</html>
